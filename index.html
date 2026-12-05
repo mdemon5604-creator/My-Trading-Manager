@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Trading Manager</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;padding:18px}
+h1{color:#36d399;font-size:25px}
+.card{background:#1d293b;padding:18px;border-radius:14px;margin:14px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:15px}
+input,select{background:#29374b;color:white}
+button{background:#10b981;color:#fff;font-weight:bold}
+.red{color:#fb7185}
+.green{color:#36d399}
+.trade{border-bottom:1px solid #405066;padding:12px 0}
+small{color:#aab7c8}
+</style>
+</head>
+<body>
+
+<h1>MY TRADING MANAGER</h1>
+<small>Your Personal Trading Journal</small>
+
+<div class="stats">
+<div class="card">Balance<h2 id="balance">$0</h2></div>
+<div class="card">Total P/L<h2 id="profit">$0</h2></div>
+<div class="card">Total Trades<h2 id="total">0</h2></div>
+<div class="card">Win Rate<h2 id="winrate">0%</h2></div>
+</div>
+
+<div class="card">
+<h3>Add New Trade</h3>
+
+<input type="date" id="date">
+<select id="market">
+<option>Forex</option>
+<option>Crypto</option>
+<option>Stock</option>
+<option>Binary Options</option>
+<option>Other</option>
+</select>
+
+<select id="result">
+<option value="Win">Win</option>
+<option value="Loss">Loss</option>
+<option value="Break Even">Break Even</option>
+</select>
+
+<input type="number" id="amount" placeholder="Trade Amount ($)">
+<input type="number" id="pl" placeholder="Profit / Loss ($)">
+<input id="note" placeholder="Trade Notes">
+
+<button onclick="addTrade()">SAVE TRADE</button>
+</div>
+
+<div class="card">
+<h3>Trading History</h3>
+<div id="history">No trades yet.</div>
+</div>
+
+<script>
+let trades=JSON.parse(localStorage.getItem("trades")||"[]");
+
+function addTrade(){
+let amount=Number(document.getElementById("amount").value);
+let pl=Number(document.getElementById("pl").value);
+
+if(!amount || document.getElementById("pl").value===""){
+alert("Enter trade amount and profit/loss");
+return;
+}
+
+trades.unshift({
+date:document.getElementById("date").value,
+market:document.getElementById("market").value,
+result:document.getElementById("result").value,
+amount,pl,
+note:document.getElementById("note").value
+});
+
+localStorage.setItem("trades",JSON.stringify(trades));
+document.getElementById("amount").value="";
+document.getElementById("pl").value="";
+document.getElementById("note").value="";
+render();
+}
+
+function render(){
+let total=trades.length;
+let profit=trades.reduce((s,t)=>s+t.pl,0);
+let wins=trades.filter(t=>t.result==="Win").length;
+
+document.getElementById("balance").textContent="$"+profit.toFixed(2);
+document.getElementById("profit").textContent="$"+profit.toFixed(2);
+document.getElementById("total").textContent=total;
+document.getElementById("winrate").textContent=
+(total?(wins/total*100).toFixed(1):0)+"%";
+
+document.getElementById("history").innerHTML=trades.map(t=>
+`<div class="trade">
+<strong>${t.market} - ${t.result}</strong>
+<div class="${t.pl>=0?'green':'red'}">$${t.pl.toFixed(2)}</div>
+<small>${t.date||""} | Amount: $${t.amount}</small>
+<p>${t.note||""}</p>
+</div>`).join("")||"No trades yet.";
+}
+render();
+</script>
+
+</body>
+</html>
