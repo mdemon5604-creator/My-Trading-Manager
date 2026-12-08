@@ -112,3 +112,162 @@ render();
 
 </body>
 </html>
+ function render(){
+  const s=data.settings,all=calc(data.trades),next=nextTrade();
+  $('balance').textContent=money(s.startingBalance+all.pl);
+  $('totalPL').textContent=money(all.pl);setPLClass($('totalPL'),all.pl);
+  $('totalTrades').textContent=data.trades.length;
+  $('winRate').textContent=(data.trades.length?all.wins/data.trades.length*100:0).toFixed(1)+'%';
+  $('recovery').textContent=money(all.recovery);
+  $('nextAmount').textContent=money(next.amount);
+  $('expectedProfit').textContent=money(next.profit);
+  $('amount').value=next.amount.toFixed(2);
+
+  const today=new Date().toLocaleDateString('en-CA');
+  const todays=data.trades.filter(t=>new Date(t.date).toLocaleDateString('en-CA')===today);
+  const todayStats=calc(todays),remaining=Math.max(0,s.dailyGoal-todayStats.wins);
+  $('winsToday').textContent=todayStats.wins+'/'+s.dailyGoal;
+  $('remainingWins').textContent=remaining;
+  $('targetStatus').textContent=remaining===0?'Target reached':'In progress';
+
+  const selected=$('reportDate').value||today;
+  const day=data.trades.filter(t=>new Date(t.date).toLocaleDateString('en-CA')===selected);
+  const dayStats=calc(day);
+  $('dayTrades').textContent=day.length;
+  $('dayWL').textContent=dayStats.wins+' / '+dayStats.losses;
+  $('dayPL').textContent=money(dayStats.pl);setPLClass($('dayPL'),dayStats.pl);
+
+  const cutoff=Date.now()-86400000;
+  const last=data.trades.filter(t=>new Date(t.date).getTime()>=cutoff&&new Date(t.date).getTime()<=Date.now());
+  const lastStats=calc(last);
+  $('lastTrades').textContent=last.length;
+  $('lastWL').textContent=lastStats.wins+' / '+lastStats.losses;
+  $('lastPL').textContent=money(lastStats.pl);setPLClass($('lastPL'),lastStats.pl);
+
+  let shown=data.trades;
+  if(activeFilter) shown=shown.filter(t=>(!activeFilter.from||t.date.slice(0,10)>=activeFilter.from)&&(!activeFilter.to||t.date.slice(0,10)<=activeFilter.to));
+  const filtered=calc(shown);
+  $('filteredTrades').textContent=shown.length;
+  $('filteredPL').textContent=money(filtered.pl);setPLClass($('filteredPL'),filtered.pl);
+
+  const sorted=[...shown].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  $('history').innerHTML=sorted.length?sorted.map(t=>{
+   const cls=t.result==='Win'?'win':t.result==='Loss'?'loss':'be';
+   return `<tr><td>${escapeHTML(tradeTime(t))}</td><td>${escapeHTML(t.market)}</td><td class="${cls}">${escapeHTML(t.result)}</td><td>${money(t.amount)}</td><td class="${Number(t.pl)>=0?'positive':'negative'}">${money(t.pl)}</td><td>${escapeHTML(t.note)}</td><td><button class="danger" data-remove="${escapeHTML(t.id)}">Delete</button></td></tr>`;
+  }).join(''):'<tr><td colspan="7" class="empty">No trades found.</td></tr>';
+
+  document.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
+   if(confirm('Delete this trade?')){
+    data.trades=data.trades.filter(t=>t.id!==btn.dataset.remove);
+    saveData();render();
+   }
+  }));
+ }
+
+ function loadSettings(){
+  $('startingBalance').value=data.settings.startingBalance;
+  $('firstAmount').value=data.settings.firstAmount;
+  $('targetProfit').value=data.settings.targetProfit;
+  $('payout').value=data.settings.payout;
+  $('dailyGoal').value=data.settings.dailyGoal;
+ }
+
+ function saveTrade(result){
+  const amount=Number($('amount').value);
+  if(!Number.isFinite(amount)||amount<=0){
+   $('tradeStatus').textContent='Enter a valid trade amount.';return;
+  }
+  const rawDate=$('tradeDate').value||localDateTimeInput();
+  const date=new Date(rawDate);
+  if(Number.isNaN(date.getTime())){
+   $('tradeStatus').textContent='Enter a valid date and time.';return;
+  }
+  const payout=data.settings.payout;
+  const pl=result==='Win'?amount*payout/100:result==='Loss'?-amount:0;
+  data.trades.push({
+   id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),
+   date:date.toISOString(),
+   market:$('market').value.trim()||'—',
+   result,amount,pl,note:$('tradeNote').value.trim()
+  });
+  saveData();
+  $('tradeNote').value='';
+  $('tradeStatus').textContent='Trade saved.';
+  render();
+ }
+
+ $('saveSettings').addEventListener('click',()=>{
+  const v={
+   startingBalance:Number($('startingBalance').value),
+   firstAmount:Number($('firstAmount').value),
+   targetProfit:Number($('targetProfit').value),
+   payout:Number($('payout').value),
+   dailyGoal:Number($('dailyGoal').value)
+  };
+  if(Object.values(v).some(n=>!Number.isFinite(n)||n<0)||v.firstAmount<=0||v.payout<=0||v.payout>1000||!Number.isInteger(v.dailyGoal)||v.dailyGoal<1){
+   $('settingsStatus').textContent='Please enter valid settings values.';return;
+  }
+  data.settings=v;saveData();
+  $('settingsStatus').textContent='Settings saved successfully.';
+  render();
+ });
+
+ $('saveTrade').addEventListener('click',()=>saveTrade($('result').value));
+ $('quickWin').addEventListener('click',()=>saveTrade('Win'));
+ $('quickLoss').addEventListener('click',()=>saveTrade('Loss'));
+ $('quickBE').addEventListener('click',()=>saveTrade('Break Even'));
+ $('reportDate').addEventListener('change',render);
+
+ $('filterTrades').addEventListener('click',()=>{
+  activeFilter={from:$('fromDate').value,to:$('toDate').value};
+  if(activeFilter.from&&activeFilter.to&&activeFilter.from>activeFilter.to){
+   alert('From Date must be before To Date.');return;
+  }
+  render();
+ });
+
+ $('showAll').addEventListener('click',()=>{
+  activeFilter=null;$('fromDate').value='';$('toDate').value='';render();
+ });
+
+ $('downloadBackup').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='my-trading-manager-backup.json';
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+  $('backupStatus').textContent='Backup downloaded.';
+ });
+
+ $('restoreBackup').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   const restored=JSON.parse(await file.text());
+   if(!restored.settings||!Array.isArray(restored.trades))throw new Error('Invalid backup');
+   const required=['startingBalance','firstAmount','targetProfit','payout','dailyGoal'];
+   if(required.some(k=>!Number.isFinite(Number(restored.settings[k]))))throw new Error('Invalid settings');
+   if(!confirm('Restore this backup? Current trades and settings will be replaced.'))return;
+   data={settings:{...defaults.settings,...restored.settings},trades:restored.trades};
+   saveData();loadSettings();render();
+   $('backupStatus').textContent='Backup restored successfully.';
+  }catch(err){
+   $('backupStatus').textContent='Could not restore: invalid backup file.';
+  }
+  e.target.value='';
+ });
+
+ $('resetAll').addEventListener('click',()=>{
+  if(confirm('Delete all trades and reset settings? Make a backup first if needed.')&&confirm('Are you sure? This cannot be undone.')){
+   data=JSON.parse(JSON.stringify(defaults));
+   saveData();loadSettings();activeFilter=null;render();
+   $('settingsStatus').textContent='All data reset.';
+  }
+ });
+
+ $('tradeDate').value=localDateTimeInput();
+ $('reportDate').value=new Date().toLocaleDateString('en-CA');
+ loadSettings();render();
+})();
+</script>
+</body>
+</html>
