@@ -1,327 +1,254 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>My Trading Manager Advanced</title>
+<title>MY TRADING MANAGER ADVANCED</title>
 <style>
-:root{--bg:#101827;--panel:#1d293b;--field:#29374b;--line:#405066;--green:#36d399;--red:#fb7185;--muted:#aab7c8;--blue:#60a5fa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding:16px;max-width:1100px;margin:auto}
-h1{color:var(--green);font-size:25px;margin:4px 0}
-h2{font-size:20px;margin:0 0 12px}
-h3{font-size:17px;margin:0 0 12px}
-small,.muted{color:var(--muted)}
-header{margin:8px 0 18px}
-.card{background:var(--panel);padding:16px;border-radius:14px;margin:14px 0;border:1px solid #26364b}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:var(--panel);padding:15px;border-radius:12px;min-width:0}
-.stat span{color:var(--muted);font-size:13px}
-.stat h2{margin:7px 0 0;font-size:22px;overflow-wrap:anywhere}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-label{display:block;color:var(--muted);font-size:13px;margin:8px 0 5px}
-input,select,button{width:100%;padding:12px;margin:5px 0;border:0;border-radius:8px;font-size:15px}
-input,select{background:var(--field);color:#fff;min-width:0}
-button{background:#10b981;color:#fff;font-weight:bold;cursor:pointer}
-button.secondary{background:#36506f}
-button.danger{background:#be425b;padding:8px;font-size:12px}
-button:active{opacity:.8}
-.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.actions button{padding:12px 6px}
-.win,.positive{color:var(--green)}.loss,.negative{color:var(--red)}.be{color:#fbbf24}
-.status{min-height:18px;font-size:13px;color:var(--green)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:20px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}body{padding:24px}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--panel2:#1b2940;--line:#293950;--txt:#eef4ff;--muted:#9aabc2;--green:#18b77a;--red:#ef5362;--blue:#4e8cff;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#111d30);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:900px;margin:auto;padding:18px 14px 40px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.head h1{font-size:20px;line-height:1.2;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:5px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 10px;color:var(--muted);font-size:12px}
+h2{font-size:16px;margin:0 0 12px}.panel{background:rgba(20,31,49,.96);border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0;box-shadow:0 8px 24px #0002}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:12px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:20px;margin-top:5px;overflow-wrap:anywhere}.positive{color:#49d6a0}.negative{color:#ff7884}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1727;color:var(--txt);font:inherit;min-width:0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:11px;padding:12px 15px;font-weight:700;font-size:14px;color:white;background:var(--blue);cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.5}.win{background:#11885f;flex:1}.loss{background:#c83d50;flex:1}.be{background:#52647d;flex:1}.secondary{background:#263850;color:#eaf2ff}.danger{background:#8f2d3c}.result{background:#0d1727;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;line-height:1.7}.muted{color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:590px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.tiny{padding:6px 9px;font-size:11px;margin-right:4px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}.sectiontop{display:flex;justify-content:space-between;align-items:center;gap:8px}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:22px}}
 </style>
 </head>
-<body>
-<header>
-<h1>MY TRADING MANAGER</h1>
-<small>Advanced Personal Trading Journal</small>
-</header>
-
-<section class="stats">
-<div class="stat"><span>Balance</span><h2 id="balance">$0.00</h2></div>
-<div class="stat"><span>Total P/L</span><h2 id="totalPL">$0.00</h2></div>
-<div class="stat"><span>Total Trades</span><h2 id="totalTrades">0</h2></div>
-<div class="stat"><span>Win Rate</span><h2 id="winRate">0.0%</h2></div>
-<div class="stat"><span>Recovery Amount</span><h2 id="recovery">$0.00</h2></div>
-<div class="stat"><span>Next Trade Amount</span><h2 id="nextAmount">$0.00</h2></div>
-<div class="stat"><span>Expected Profit</span><h2 id="expectedProfit">$0.00</h2></div>
-<div class="stat"><span>Today's Wins</span><h2 id="winsToday">0/0</h2></div>
-</section>
-
-<section class="card">
-<h3>Daily Goal</h3>
-<div class="grid">
-<div><label>Wins remaining</label><h2 id="remainingWins">0</h2></div>
-<div><label>Target status</label><h2 id="targetStatus">In progress</h2></div>
-</div>
-</section>
-
-<section class="card">
-<h3>Add New Trade</h3>
-<label>Date and time</label><input type="datetime-local" id="tradeDate">
-<div class="grid">
-<div><label>Market</label><select id="market"><option>Forex</option><option>Crypto</option><option>Stock</option><option>Binary Options</option><option>Other</option></select></div>
-<div><label>Trade amount ($)</label><input type="number" id="amount" min="0" step="0.01" placeholder="Trade amount"></div>
-</div>
-<label>Trade note</label><input id="tradeNote" maxlength="300" placeholder="Optional trade notes">
-<div class="actions">
-<button id="quickWin">WIN</button>
-<button id="quickLoss" style="background:#be425b">LOSS</button>
-<button id="quickBE" style="background:#9a741c">BREAK EVEN</button>
-</div>
-<div class="status" id="tradeStatus"></div>
-</section>
-
-<section class="card">
-<h3>Settings</h3>
-<div class="grid">
-<div><label>Starting Balance ($)</label><input type="number" id="startingBalance" min="0" step="0.01"></div>
-<div><label>First Trade Amount ($)</label><input type="number" id="firstAmount" min="0" step="0.01"></div>
-<div><label>Target Profit ($)</label><input type="number" id="targetProfit" min="0" step="0.01"></div>
-<div><label>Payout (%)</label><input type="number" id="payout" min="0.01" max="1000" step="0.01"></div>
-<div><label>Daily Win Goal</label><input type="number" id="dailyGoal" min="1" step="1"></div>
-</div>
-<button id="saveSettings">SAVE SETTINGS</button>
-<div class="status" id="settingsStatus"></div>
-</section>
-
-<section class="card">
-<h3>Daily Report</h3>
-<label>Select date</label><input type="date" id="reportDate">
-<div class="grid">
-<div><label>Total trades</label><h2 id="dayTrades">0</h2></div>
-<div><label>Wins / Losses</label><h2 id="dayWL">0 / 0</h2></div>
-<div><label>Daily P/L</label><h2 id="dayPL">$0.00</h2></div>
-</div>
-<hr>
-<h3>Last 24 Hours</h3>
-<div class="grid">
-<div><label>Total trades</label><h2 id="lastTrades">0</h2></div>
-<div><label>Wins / Losses</label><h2 id="lastWL">0 / 0</h2></div>
-<div><label>24h P/L</label><h2 id="lastPL">$0.00</h2></div>
-</div>
-</section>
-
-<section class="card">
-<h3>Filter Trading History</h3>
-<div class="grid">
-<div><label>From date</label><input type="date" id="fromDate"></div>
-<div><label>To date</label><input type="date" id="toDate"></div>
-</div>
-<div class="actions">
-<button id="filterTrades">FILTER</button>
-<button id="showAll" class="secondary">SHOW ALL</button>
-<button id="downloadBackup" class="secondary">BACKUP</button>
-</div>
-<label>Restore backup file</label><input type="file" id="restoreBackup" accept="application/json,.json">
-<div class="status" id="backupStatus"></div>
-</section>
-
-<section class="card">
-<h3>Trading History</h3>
-<div class="grid">
-<div><label>Filtered trades</label><h2 id="filteredTrades">0</h2></div>
-<div><label>Filtered P/L</label><h2 id="filteredPL">$0.00</h2></div>
-</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Date / Time</th><th>Market</th><th>Result</th><th>Amount</th><th>P/L</th><th>Note</th><th>Action</th></tr></thead>
-<tbody id="history"><tr><td colspan="7" class="empty">No trades yet.</td></tr></tbody>
-</table>
-</div>
-</section>
-
-<section class="card">
-<h3>Danger Zone</h3>
-<p class="muted">This will delete all trades and restore default settings. Download a backup first if needed.</p>
-<button id="resetAll" style="background:#be425b">RESET ALL DATA</button>
-</section>
-
+<body><main>
+<header class="head"><div><h1>MY TRADING MANAGER<br>ADVANCED</h1><div class="sub">Personal trade tracking &amp; recovery calculator</div></div><span class="pill">LOCAL • PRIVATE</span></header>
+<section class="panel"><h2>Dashboard</h2><div class="stats">
+<div class="stat"><small>Starting Balance</small><strong id="startingView">$0.00</strong></div><div class="stat"><small>Current Balance</small><strong id="balanceView">$0.00</strong></div><div class="stat"><small>Trading Profit / Loss</small><strong id="plView">$0.00</strong></div><div class="stat"><small>Total Trades</small><strong id="tradesView">0</strong></div><div class="stat"><small>Total WIN</small><strong id="winsView">0</strong></div><div class="stat"><small>Total LOSS</small><strong id="lossesView">0</strong></div><div class="stat"><small>Win Rate</small><strong id="rateView">0%</strong></div><div class="stat"><small>Recovery Remaining</small><strong id="recoveryView">$0.00</strong></div>
+</div></section>
+<section class="panel"><h2>Balance Management</h2><div class="fields"><div class="field"><label for="fundAmount">Amount ($)</label><input id="fundAmount" type="number" min=".01" step=".01" placeholder="Enter amount"></div><div class="field"><label for="fundNote">Note (optional)</label><input id="fundNote" placeholder="e.g. Deposit / Withdrawal"></div></div><div class="actions"><button class="win" id="addFunds">Add Funds</button><button class="loss" id="withdrawFunds">Withdraw Funds</button></div><p class="notice">Starting Balance stays as your original baseline. Add Funds and Withdraw Funds change Current Balance only; they do not change trading recovery.</p><div class="result" id="balanceAdjustInfo">Deposits and withdrawals will appear in Trading History.</div></section>
+<section class="panel"><h2>Trading Settings</h2><div class="fields"><div class="field"><label for="starting">Starting Balance ($)</label><input id="starting" type="number" min="0" step=".01" value="100"></div><div class="field"><label for="first">First Trade Amount ($)</label><input id="first" type="number" min=".01" step=".01" value="2"></div><div class="field"><label for="target">Fixed Profit Target ($)</label><input id="target" type="number" min="0" step=".01" value="1"></div><div class="field"><label for="payout">Payout (%)</label><input id="payout" type="number" min=".01" max="1000" step=".01" value="80"></div><div class="field"><label for="dailyTarget">Daily WIN Target</label><input id="dailyTarget" type="number" min="1" step="1" value="5"></div></div><div class="actions"><button id="saveSettings">Save Settings</button></div><p class="notice">Daily WIN target is only a tracking goal. Trading will not stop automatically when you reach it. Payout changes apply to new trades only; saved historical payout rates stay unchanged.</p></section>
+<section class="panel"><h2>Record a Trade</h2><div class="fields"><div class="field"><label for="market">Market / Pair (optional)</label><input id="market" placeholder="e.g. EUR/USD"></div><div class="field"><label for="tradeAmount">Trade Amount ($)</label><input id="tradeAmount" type="number" min=".01" step=".01" readonly aria-readonly="true"></div></div><div class="result" id="nextInfo">Next trade amount: —</div><div class="actions"><button class="win" id="winBtn">WIN</button><button class="loss" id="lossBtn">LOSS</button><button class="be" id="beBtn">BREAK EVEN</button></div><p class="notice">Trade amount is calculated automatically. WIN adds actual profit only (trade amount × saved payout rate). LOSS adds the stake to recovery. BREAK EVEN does not change recovery.</p></section>
+<section class="panel"><h2>Advanced Recovery Calculator</h2><div class="result" id="recoveryInfo"></div><p class="notice">Next amount = (remaining recovery loss + fixed profit target) ÷ payout rate. Amount is rounded upward to the next cent. When recovery reaches zero, the next amount returns to First Trade Amount.</p></section>
+<section class="panel"><h2>Additional Money Calculator</h2><div class="fields"><div class="field"><label for="extra">Extra Funds ($)</label><input id="extra" type="number" min="0" step=".01" value="0"></div></div><div class="result" id="extraResult">Hypothetical balance: $100.00</div><p class="notice">This is only a calculation. It does not add funds to your actual app balance.</p></section>
+<section class="panel"><div class="sectiontop"><h2>Reports</h2><span id="dailyCount">Today: 0 / 5 wins</span></div><div class="stats"><div class="stat"><small>Today P/L</small><strong id="todayPL">$0.00</strong></div><div class="stat"><small>Last 24 Hours P/L</small><strong id="last24">$0.00</strong></div><div class="stat"><small>All-time WIN / LOSS</small><strong id="wl">0 / 0</strong></div><div class="stat"><small>All-time BREAK EVEN</small><strong id="breakEvens">0</strong></div><div class="stat"><small>All-time Trading P/L</small><strong id="allPL">$0.00</strong></div></div></section>
+<section class="panel"><div class="sectiontop"><h2>Trading History</h2><span id="historyCount">0 records</span></div><div class="tablewrap"><table><thead><tr><th>Date / Time</th><th>Market / Note</th><th>Result</th><th>Amount</th><th>Profit / Loss</th><th>Action</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
+<section class="panel"><h2>Backup &amp; Protection</h2><div class="actions"><button class="secondary" id="backup">Download Backup</button><button class="secondary" id="restoreBtn">Restore Backup</button><input class="hidden" id="restoreFile" type="file" accept="application/json,.json"><button class="danger" id="reset">Reset All Data</button></div><p class="notice">Data is saved in this browser on this device. Download backups regularly. Clearing browser storage or changing devices may remove local data.</p></section>
+<section class="panel"><h2>Disclaimer</h2><p class="notice">MY TRADING MANAGER ADVANCED is a tracking and calculation tool only. It does not provide trading signals, financial advice, or a guarantee of profit.</p><p class="notice">Trading involves risk. You may lose some or all of the money you trade with. The recovery calculator shows a mathematical estimate only; it cannot guarantee that losses will be recovered.</p><p class="notice">You are responsible for checking every amount, setting, payout rate, and trade decision before placing a real trade. Always trade within your means and understand the risks.</p><p class="notice">Your records are stored in this browser on this device. Download backups regularly. Clearing browser data, changing browsers, or changing devices may cause locally stored records to be lost.</p></section>
+<p class="notice">Important: This app tracks trades and calculations. It cannot guarantee profit or prevent trading losses. Check every amount before placing a real trade.</p>
+</main>
 <script>
+(() => {
 'use strict';
-const $=id=>document.getElementById(id);
-const STORAGE_KEY='myTradingManagerAdvanced_v1';
-const defaults={
- settings:{startingBalance:1000,firstAmount:10,targetProfit:5,payout:80,dailyGoal:3},
- trades:[]
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'mtma_data', VERSION = 3;
+const MAX_CENTS = 10000000000000;
+const money = cents => '$' + (Number(cents || 0) / 100).toFixed(2);
+const toCents = value => {
+  const text = String(value ?? '').trim();
+  if (!/^(?:\d+\.?\d*|\.\d+)$/.test(text)) throw new Error('Enter a valid number.');
+  const n = Number(text);
+  if (!Number.isFinite(n) || n < 0 || n > MAX_CENTS / 100) throw new Error('Amount is outside the supported range.');
+  const cents = Math.round((n + Number.EPSILON) * 100);
+  if (!Number.isSafeInteger(cents) || cents > MAX_CENTS) throw new Error('Amount is outside the supported range.');
+  return cents;
 };
-let data=loadData();
-let activeFilter=null;
-
-function loadData(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
-  if(saved&&saved.settings&&Array.isArray(saved.trades)){
-   return {settings:{...defaults.settings,...saved.settings},trades:saved.trades};
+const todayKey = () => new Date().toDateString();
+const defaults = () => ({version:VERSION,settings:{startingCents:10000,firstCents:200,targetCents:100,payoutBps:8000,dailyTarget:5},history:[]});
+let state = defaults(), storageWarning = '';
+function makeId() {
+  return (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+}
+function validTime(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const d = new Date(value);
+  return Number.isFinite(d.getTime()) ? d.toISOString() : null;
+}
+function normalizeSettings(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Settings are missing.');
+  const centFormat = raw.startingCents !== undefined || raw.firstCents !== undefined || raw.payoutBps !== undefined;
+  let s;
+  if (centFormat) {
+    s = {startingCents:Number(raw.startingCents),firstCents:Number(raw.firstCents),targetCents:Number(raw.targetCents),payoutBps:Number(raw.payoutBps),dailyTarget:Number(raw.dailyTarget)};
+  } else {
+    const payout=Number(raw.payout ?? 80);
+    if (!Number.isFinite(payout) || payout < .01 || payout > 1000) throw new Error('Invalid payout setting.');
+    s={startingCents:toCents(raw.starting ?? 100),firstCents:toCents(raw.first ?? 2),targetCents:toCents(raw.target ?? 1),payoutBps:Math.round(payout*100),dailyTarget:Number(raw.dailyTarget ?? 5)};
   }
- }catch(e){}
- return JSON.parse(JSON.stringify(defaults));
+  if (!Number.isSafeInteger(s.startingCents)||s.startingCents<0||s.startingCents>MAX_CENTS||
+      !Number.isSafeInteger(s.firstCents)||s.firstCents<1||s.firstCents>MAX_CENTS||
+      !Number.isSafeInteger(s.targetCents)||s.targetCents<0||s.targetCents>MAX_CENTS||
+      !Number.isSafeInteger(s.payoutBps)||s.payoutBps<1||s.payoutBps>100000||
+      !Number.isSafeInteger(s.dailyTarget)||s.dailyTarget<1||s.dailyTarget>1000000) throw new Error('One or more settings are invalid.');
+  return s;
 }
-function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
-function money(n){return '$'+(Number(n)||0).toFixed(2);}
-function setPLClass(el,n){el.classList.toggle('positive',n>=0);el.classList.toggle('negative',n<0);}
-function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function normalizeEvent(raw, settings, strict=false) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid history record.');
+  const result=String(raw.result||'').toUpperCase();
+  if (!['WIN','LOSS','BREAK EVEN','DEPOSIT','WITHDRAW'].includes(result)) throw new Error('Unknown history result.');
+  const amountCents=raw.amountCents!==undefined?Number(raw.amountCents):toCents(raw.amount);
+  if (!Number.isSafeInteger(amountCents)||amountCents<1||amountCents>MAX_CENTS) throw new Error('Invalid history amount.');
+  const time=validTime(raw.time);
+  if (!time) throw new Error('Invalid history date.');
+  let payoutBps=null;
+  if (['WIN','LOSS','BREAK EVEN'].includes(result)) {
+    if(raw.payoutBps!==undefined&&raw.payoutBps!==null) payoutBps=Number(raw.payoutBps);
+    else if(raw.payoutRate!==undefined&&raw.payoutRate!==null&&Number.isFinite(Number(raw.payoutRate))) payoutBps=Math.round(Number(raw.payoutRate)*10000);
+    else if(strict) throw new Error('A trade is missing its saved historical payout rate.');
+    else payoutBps=settings.payoutBps;
+    if(!Number.isSafeInteger(payoutBps)||payoutBps<1||payoutBps>100000) throw new Error('Invalid saved payout rate.');
+  } else if (raw.payoutBps!==undefined && raw.payoutBps!==null && strict) throw new Error('Cash records cannot contain a payout rate.');
+  if(strict && (typeof raw.id!=='string'||!raw.id.trim()||raw.id.length>160)) throw new Error('A history record has an invalid ID.');
+  const id=typeof raw.id==='string'&&raw.id.length<=160&&raw.id?raw.id:makeId();
+  const market=typeof raw.market==='string'?raw.market.slice(0,160):'';
+  return {id,time,market,result,amountCents,payoutBps};
 }
-function localDateTimeInput(date=new Date()){
- const offset=date.getTimezoneOffset()*60000;
- return new Date(date.getTime()-offset).toISOString().slice(0,16);
+function migrateOrValidate(raw, strict=false) {
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)) throw new Error('Backup structure is invalid.');
+  if(strict && raw.app!=='MY TRADING MANAGER ADVANCED') throw new Error('This is not a recognized app backup.');
+  const settings=normalizeSettings(raw.settings);
+  if(!Array.isArray(raw.history)||raw.history.length>100000) throw new Error('History is missing or too large.');
+  const history=raw.history.map(item=>normalizeEvent(item,settings,strict));
+  const ids=new Set();
+  for(const item of history){if(ids.has(item.id))throw new Error('Duplicate history record ID.');ids.add(item.id);}
+  const candidate={version:VERSION,settings,history};
+  const totals=calculateFor(candidate);
+  for(const value of [totals.balance,totals.recovery,totals.tradingPnl]) if(!Number.isSafeInteger(value)||Math.abs(value)>Number.MAX_SAFE_INTEGER) throw new Error('Backup totals exceed safe calculation limits.');
+  return candidate;
 }
-function calc(trades){
- const wins=trades.filter(t=>t.result==='Win').length;
- const losses=trades.filter(t=>t.result==='Loss').length;
- const be=trades.filter(t=>t.result==='Break Even').length;
- const pl=trades.reduce((sum,t)=>sum+(Number(t.pl)||0),0);
- const lossTotal=trades.reduce((sum,t)=>sum+Math.max(0,-(Number(t.pl)||0)),0);
- return {wins,losses,be,pl,recovery:Math.max(0,lossTotal-trades.reduce((sum,t)=>sum+Math.max(0,Number(t.pl)||0),0))};
+function loadState() {
+  let saved;
+  try { saved=localStorage.getItem(STORAGE_KEY); }
+  catch(err){storageWarning='Browser storage is unavailable. Your changes may not be saved.';return defaults();}
+  if(!saved)return defaults();
+  try {const parsed=JSON.parse(saved),loaded=migrateOrValidate(parsed,false);state=loaded;save();return state;}
+  catch(err){storageWarning='Saved data could not be read safely. It has not been overwritten. Preserve your browser data before resetting.';console.error(err);return defaults();}
 }
-function nextTrade(){
- const stats=calc(data.trades);
- const payout=data.settings.payout/100;
- if(payout<=0)return {amount:data.settings.firstAmount,profit:0};
- const amount=stats.pl<0?(Math.abs(stats.pl)+data.settings.targetProfit)/payout:data.settings.firstAmount;
- return {amount:Math.max(0,amount),profit:Math.max(0,amount)*payout};
+function save() {
+  try {localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageWarning='';return true;}
+  catch(err){alert('Could not save data in this browser. Storage may be full or unavailable. Export a backup and do not close this page until the issue is resolved.');console.error(err);return false;}
 }
-function tradeTime(t){
- const d=new Date(t.date);
- return Number.isNaN(d.getTime())?'Invalid date':d.toLocaleString();
+function nextAmountCents(recoveryCents) {
+  if(recoveryCents<=0)return state.settings.firstCents;
+  const numerator=(BigInt(recoveryCents)+BigInt(state.settings.targetCents))*10000n;
+  const denominator=BigInt(state.settings.payoutBps);
+  const answer=(numerator+denominator-1n)/denominator;
+  if(answer>BigInt(MAX_CENTS))throw new Error('Calculated trade amount exceeds the supported range.');
+  return Number(answer);
 }
+function isTrade(t){return ['WIN','LOSS','BREAK EVEN'].includes(t.result);}
+function sortedEvents(events=state.history){return events.map((event,index)=>({event,index})).sort((a,b)=>new Date(a.event.time)-new Date(b.event.time)||a.index-b.index).map(x=>x.event);}
+function calculateFor(source) {
+  let balance=source.settings.startingCents,recovery=0,tradingPnl=0;
+  for(const t of sortedEvents(source.history)){
+    if(t.result==='WIN'){
+      const profit=Number((BigInt(t.amountCents)*BigInt(t.payoutBps)+5000n)/10000n);
+      t.pnlCents=profit;recovery=Math.max(0,recovery-profit);balance+=profit;tradingPnl+=profit;
+    }else if(t.result==='LOSS'){t.pnlCents=-t.amountCents;recovery+=t.amountCents;balance-=t.amountCents;tradingPnl-=t.amountCents;}
+    else if(t.result==='BREAK EVEN'){t.pnlCents=0;}
+    else if(t.result==='DEPOSIT'){t.pnlCents=t.amountCents;balance+=t.amountCents;}
+    else if(t.result==='WITHDRAW'){
+      if(t.amountCents>balance)throw new Error('A withdrawal in history exceeds the available balance at that date.');
+      t.pnlCents=-t.amountCents;balance-=t.amountCents;
+    }
+    if(!Number.isSafeInteger(balance)||!Number.isSafeInteger(recovery)||!Number.isSafeInteger(tradingPnl))throw new Error('Total calculations exceed safe numeric limits.');
+  }
+  return {balance,recovery,tradingPnl};
+}
+function calculate(){return calculateFor(state);}
+function currentStats(){
+  const calc=calculate(),trades=state.history.filter(isTrade),wins=trades.filter(t=>t.result==='WIN').length,losses=trades.filter(t=>t.result==='LOSS').length,breakEvens=trades.filter(t=>t.result==='BREAK EVEN').length;
+  return {...calc,trades,wins,losses,breakEvens,winRate:trades.length?wins/trades.length*100:0};
+}
+function todayTrades(){return state.history.filter(t=>isTrade(t)&&new Date(t.time).toDateString()===todayKey());}
+function setMoneyClass(el,cents){el.className=cents>=0?'positive':'negative';}
 function render(){
- const s=data.settings,all=calc(data.trades),next=nextTrade();
- $('balance').textContent=money(s.startingBalance+all.pl);
- $('totalPL').textContent=money(all.pl);setPLClass($('totalPL'),all.pl);
- $('totalTrades').textContent=data.trades.length;
- $('winRate').textContent=(data.trades.length?all.wins/data.trades.length*100:0).toFixed(1)+'%';
- $('recovery').textContent=money(all.recovery);
- $('nextAmount').textContent=money(next.amount);
- $('expectedProfit').textContent=money(next.profit);
-
- const today=new Date().toLocaleDateString('en-CA');
- const todays=data.trades.filter(t=>new Date(t.date).toLocaleDateString('en-CA')===today);
- const todayStats=calc(todays),remaining=Math.max(0,s.dailyGoal-todayStats.wins);
- $('winsToday').textContent=todayStats.wins+'/'+s.dailyGoal;
- $('remainingWins').textContent=remaining;
- $('targetStatus').textContent=remaining===0?'Target reached':'In progress';
-
- const selected=$('reportDate').value||today;
- const day=data.trades.filter(t=>new Date(t.date).toLocaleDateString('en-CA')===selected);
- const dayStats=calc(day);
- $('dayTrades').textContent=day.length;
- $('dayWL').textContent=dayStats.wins+' / '+dayStats.losses;
- $('dayPL').textContent=money(dayStats.pl);setPLClass($('dayPL'),dayStats.pl);
-
- const now=Date.now(),cutoff=now-86400000;
- const last=data.trades.filter(t=>new Date(t.date).getTime()>=cutoff&&new Date(t.date).getTime()<=now);
- const lastStats=calc(last);
- $('lastTrades').textContent=last.length;
- $('lastWL').textContent=lastStats.wins+' / '+lastStats.losses;
- $('lastPL').textContent=money(lastStats.pl);setPLClass($('lastPL'),lastStats.pl);
-
- let shown=data.trades;
- if(activeFilter)shown=shown.filter(t=>(!activeFilter.from||t.date.slice(0,10)>=activeFilter.from)&&(!activeFilter.to||t.date.slice(0,10)<=activeFilter.to));
- const filtered=calc(shown);
- $('filteredTrades').textContent=shown.length;
- $('filteredPL').textContent=money(filtered.pl);setPLClass($('filteredPL'),filtered.pl);
-
- const sorted=[...shown].sort((a,b)=>new Date(b.date)-new Date(a.date));
- $('history').innerHTML=sorted.length?sorted.map(t=>{
-  const cls=t.result==='Win'?'win':t.result==='Loss'?'loss':'be';
-  return `<tr><td>${escapeHTML(tradeTime(t))}</td><td>${escapeHTML(t.market)}</td><td class="${cls}">${escapeHTML(t.result)}</td><td>${money(t.amount)}</td><td class="${Number(t.pl)>=0?'positive':'negative'}">${money(t.pl)}</td><td>${escapeHTML(t.note)}</td><td><button class="danger" data-remove="${escapeHTML(t.id)}">Delete</button></td></tr>`;
- }).join(''):'<tr><td colspan="7" class="empty">No trades found.</td></tr>';
- document.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
-  if(confirm('Delete this trade?')){
-   data.trades=data.trades.filter(t=>t.id!==btn.dataset.remove);
-   saveData();render();
-  }
- }));
+  let stats;
+  try{stats=currentStats();}catch(err){console.error(err);alert('The saved history could not be calculated safely. Do not place a trade until the data is reviewed. '+err.message);return;}
+  const s=state.settings;
+  $('startingView').textContent=money(s.startingCents);$('balanceView').textContent=money(stats.balance);$('plView').textContent=money(stats.tradingPnl);setMoneyClass($('plView'),stats.tradingPnl);
+  $('tradesView').textContent=stats.trades.length;$('winsView').textContent=stats.wins;$('lossesView').textContent=stats.losses;$('rateView').textContent=stats.winRate.toFixed(1)+'%';$('recoveryView').textContent=money(stats.recovery);
+  let next=0;try{next=nextAmountCents(stats.recovery);$('tradeAmount').value=(next/100).toFixed(2);$('nextInfo').textContent='Next trade amount: '+money(next)+' • Payout: '+(s.payoutBps/100).toFixed(2)+'%';$('recoveryInfo').innerHTML='Outstanding recovery: <b>'+money(stats.recovery)+'</b><br>Fixed profit target: <b>'+money(s.targetCents)+'</b><br>Calculated next trade: <b>'+money(next)+'</b>';}catch(err){$('tradeAmount').value='';$('nextInfo').textContent=err.message;$('recoveryInfo').textContent=err.message;$('winBtn').disabled=$('lossBtn').disabled=$('beBtn').disabled=true;return;}
+  $('winBtn').disabled=$('lossBtn').disabled=$('beBtn').disabled=false;
+  const t=todayTrades(),todayWins=t.filter(x=>x.result==='WIN').length;
+  $('dailyCount').textContent='Today: '+todayWins+' / '+s.dailyTarget+' wins';$('todayPL').textContent=money(t.reduce((a,x)=>a+(x.pnlCents||0),0));
+  const since=Date.now()-86400000,recent=state.history.filter(x=>isTrade(x)&&new Date(x.time).getTime()>=since&&new Date(x.time).getTime()<=Date.now());
+  $('last24').textContent=money(recent.reduce((a,x)=>a+(x.pnlCents||0),0));$('wl').textContent=stats.wins+' / '+stats.losses;$('breakEvens').textContent=stats.breakEvens;$('allPL').textContent=money(stats.tradingPnl);
+  $('historyCount').textContent=state.history.length+' records';$('historyBody').innerHTML='';
+  sortedEvents().slice().reverse().forEach(t=>{
+    const tr=document.createElement('tr'),vals=[new Date(t.time).toLocaleString(),t.market||'—',t.result,money(t.amountCents),money(t.pnlCents||0)];
+    vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+    const td=document.createElement('td'),edit=document.createElement('button'),del=document.createElement('button');
+    edit.textContent='Edit';edit.className='tiny secondary';edit.onclick=()=>editRecord(t.id);del.textContent='Delete';del.className='tiny danger';del.onclick=()=>deleteRecord(t.id);td.append(edit,del);tr.appendChild(td);$('historyBody').appendChild(tr);
+  });
+  let extra=0;try{if($('extra').value.trim()!=='')extra=toCents($('extra').value);}catch{}
+  $('extraResult').textContent='Hypothetical balance: '+money(stats.balance+extra);
+  if(storageWarning)$('balanceAdjustInfo').textContent=storageWarning;
 }
-function loadSettings(){
- $('startingBalance').value=data.settings.startingBalance;
- $('firstAmount').value=data.settings.firstAmount;
- $('targetProfit').value=data.settings.targetProfit;
- $('payout').value=data.settings.payout;
- $('dailyGoal').value=data.settings.dailyGoal;
+function commitHistoryChange(mutator,rollback) {
+  try{mutator();calculate();if(save())render();else rollback();}
+  catch(err){rollback();alert('Change was not saved: '+err.message);render();}
 }
-function saveTrade(result){
- const amount=Number($('amount').value);
- if(!Number.isFinite(amount)||amount<=0){$('tradeStatus').textContent='Enter a valid trade amount.';return;}
- const rawDate=$('tradeDate').value||localDateTimeInput();
- const date=new Date(rawDate);
- if(Number.isNaN(date.getTime())){$('tradeStatus').textContent='Enter a valid date and time.';return;}
- const payout=data.settings.payout;
- const pl=result==='Win'?amount*payout/100:result==='Loss'?-amount:0;
- data.trades.push({
-  id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),
-  date:date.toISOString(),market:$('market').value.trim()||'Other',
-  result,amount,pl,note:$('tradeNote').value.trim()
- });
- saveData();$('tradeNote').value='';$('tradeStatus').textContent='Trade saved.';
- render();
+function addRecord(result){
+  let amountCents;try{amountCents=nextAmountCents(currentStats().recovery);}catch(err){alert(err.message);return;}
+  if(!Number.isSafeInteger(amountCents)||amountCents<1){alert('Calculated trade amount is invalid. Check your settings.');return;}
+  const event={id:makeId(),time:new Date().toISOString(),market:$('market').value.trim().slice(0,160),result,amountCents,payoutBps:payoutRateBps()};
+  commitHistoryChange(()=>state.history.push(event),()=>{const i=state.history.findIndex(x=>x.id===event.id);if(i>=0)state.history.splice(i,1);});
+  $('market').value='';
 }
-$('saveSettings').addEventListener('click',()=>{
- const v={
-  startingBalance:Number($('startingBalance').value),
-  firstAmount:Number($('firstAmount').value),
-  targetProfit:Number($('targetProfit').value),
-  payout:Number($('payout').value),
-  dailyGoal:Number($('dailyGoal').value)
- };
- if(Object.values(v).some(n=>!Number.isFinite(n)||n<0)||v.firstAmount<=0||v.payout<=0||v.payout>1000||!Number.isInteger(v.dailyGoal)||v.dailyGoal<1){
-  $('settingsStatus').textContent='Please enter valid settings values.';return;
- }
- data.settings=v;saveData();$('settingsStatus').textContent='Settings saved successfully.';render();
-});
-$('quickWin').addEventListener('click',()=>saveTrade('Win'));
-$('quickLoss').addEventListener('click',()=>saveTrade('Loss'));
-$('quickBE').addEventListener('click',()=>saveTrade('Break Even'));
-$('reportDate').addEventListener('change',render);
-$('filterTrades').addEventListener('click',()=>{
- activeFilter={from:$('fromDate').value,to:$('toDate').value};
- if(activeFilter.from&&activeFilter.to&&activeFilter.from>activeFilter.to){alert('From Date must be before To Date.');return;}
- render();
-});
-$('showAll').addEventListener('click',()=>{
- activeFilter=null;$('fromDate').value='';$('toDate').value='';render();
-});
-$('downloadBackup').addEventListener('click',()=>{
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='my-trading-manager-backup.json';
- document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
- $('backupStatus').textContent='Backup downloaded.';
-});
-$('restoreBackup').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  const restored=JSON.parse(await file.text());
-  if(!restored.settings||!Array.isArray(restored.trades))throw new Error('Invalid backup');
-  const required=['startingBalance','firstAmount','targetProfit','payout','dailyGoal'];
-  if(required.some(k=>!Number.isFinite(Number(restored.settings[k]))))throw new Error('Invalid settings');
-  if(!confirm('Restore this backup? Current trades and settings will be replaced.'))return;
-  data={settings:{...defaults.settings,...restored.settings},trades:restored.trades};
-  saveData();loadSettings();activeFilter=null;render();
-  $('backupStatus').textContent='Backup restored successfully.';
- }catch(err){$('backupStatus').textContent='Could not restore: invalid backup file.';}
- e.target.value='';
-});
-$('resetAll').addEventListener('click',()=>{
- if(confirm('Delete all trades and reset settings? Make a backup first if needed.')&&confirm('Are you sure? This cannot be undone.')){
-  data=JSON.parse(JSON.stringify(defaults));saveData();loadSettings();activeFilter=null;render();
-  $('settingsStatus').textContent='All data reset.';
- }
-});
-$('tradeDate').value=localDateTimeInput();
-$('reportDate').value=new Date().toLocaleDateString('en-CA');
-loadSettings();render();
-</script>
-</body>
-</html>
+function payoutRateBps(){return state.settings.payoutBps;}
+function editRecord(id){
+  const t=state.history.find(x=>x.id===id);if(!t)return;
+  const market=prompt('Market / Pair / Note:',t.market||'');if(market===null)return;
+  const amountText=prompt('Amount ($):',(t.amountCents/100).toFixed(2));if(amountText===null)return;
+  let amountCents;try{amountCents=toCents(amountText);if(amountCents<1)throw new Error();}catch{alert('Invalid amount. Enter a number greater than zero.');return;}
+  const allowed=['DEPOSIT','WITHDRAW'].includes(t.result)?['DEPOSIT','WITHDRAW']:['WIN','LOSS','BREAK EVEN'];
+  const answer=prompt('Result ('+allowed.join(' / ')+'):',t.result);if(answer===null)return;
+  const result=answer.trim().toUpperCase();if(!allowed.includes(result)){alert('Invalid result type. A cash record cannot be changed into a trade, or a trade into a cash record.');return;}
+  const old={...t};
+  commitHistoryChange(()=>{t.market=market.slice(0,160);t.amountCents=amountCents;t.result=result;if(isTrade(t)&&!Number.isSafeInteger(t.payoutBps))t.payoutBps=payoutRateBps();},()=>Object.assign(t,old));
+}
+function deleteRecord(id){
+  if(!confirm('Delete this history record? All balances and recovery will be recalculated.'))return;
+  const index=state.history.findIndex(x=>x.id===id);if(index<0)return;const removed=state.history[index];
+  commitHistoryChange(()=>state.history.splice(index,1),()=>state.history.splice(index,0,removed));
+}
+function adjustBalance(kind){
+  let amountCents;try{amountCents=toCents($('fundAmount').value);if(amountCents<1)throw new Error();}catch{alert('Enter a valid amount greater than zero.');return;}
+  const stats=currentStats();if(kind==='WITHDRAW'&&amountCents>stats.balance){alert('Withdrawal amount cannot be greater than Current Balance.');return;}
+  const event={id:makeId(),time:new Date().toISOString(),market:($('fundNote').value.trim()||(kind==='DEPOSIT'?'Added funds':'Withdrawn funds')).slice(0,160),result:kind,amountCents,payoutBps:null};
+  commitHistoryChange(()=>state.history.push(event),()=>{const i=state.history.findIndex(x=>x.id===event.id);if(i>=0)state.history.splice(i,1);});
+  $('fundAmount').value='';$('fundNote').value='';
+}
+function settingsFromInputs(){
+  const startingCents=toCents($('starting').value),firstCents=toCents($('first').value),targetCents=toCents($('target').value),payout=Number($('payout').value),dailyTarget=Number($('dailyTarget').value);
+  if(firstCents<1)throw new Error('First Trade Amount must be greater than zero.');
+  if(!Number.isFinite(payout)||payout<.01||payout>1000)throw new Error('Payout must be between 0.01% and 1000%.');
+  if(!Number.isSafeInteger(dailyTarget)||dailyTarget<1||dailyTarget>1000000)throw new Error('Daily WIN Target must be a whole number greater than zero.');
+  return {startingCents,firstCents,targetCents,payoutBps:Math.round(payout*100),dailyTarget};
+}
+function fillSettings(){const s=state.settings;$('starting').value=(s.startingCents/100).toFixed(2);$('first').value=(s.firstCents/100).toFixed(2);$('target').value=(s.targetCents/100).toFixed(2);$('payout').value=(s.payoutBps/100).toFixed(2);$('dailyTarget').value=s.dailyTarget;}
+$('addFunds').onclick=()=>adjustBalance('DEPOSIT');$('withdrawFunds').onclick=()=>adjustBalance('WITHDRAW');
+$('saveSettings').onclick=()=>{
+  let next;try{next=settingsFromInputs();}catch(err){alert(err.message||'Invalid settings.');fillSettings();return;}
+  const old=state.settings;
+  if(old.startingCents!==next.startingCents&&state.history.length&&!confirm('Starting Balance changed. Current Balance will be recalculated from the new Starting Balance and all saved history. Continue?')){fillSettings();return;}
+  try{state.settings=next;calculate();if(save()){fillSettings();render();alert('Settings saved. Historical trade payout rates remain unchanged.');}else{state.settings=old;fillSettings();render();}}
+  catch(err){state.settings=old;fillSettings();alert('Settings were not saved: '+err.message);}
+};
+$('winBtn').onclick=()=>addRecord('WIN');$('lossBtn').onclick=()=>addRecord('LOSS');$('beBtn').onclick=()=>addRecord('BREAK EVEN');$('extra').oninput=render;
+$('backup').onclick=()=>{
+  try{calculate();const payload={...state,exportedAt:new Date().toISOString(),app:'MY TRADING MANAGER ADVANCED'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-trading-manager-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  catch(err){alert('Backup could not be created. '+err.message);}
+};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+    if(file.size>20*1024*1024)throw new Error('Backup file is too large (maximum 20 MB).');
+    const data=JSON.parse(await file.text()),candidate=migrateOrValidate(data,true);
+    if(!confirm('Restore this backup? Current app data will be replaced only if the backup passes validation.'))return;
+    const previous=state;state=candidate;
+    if(!save()){state=previous;throw new Error('Could not save restored data. Existing data was kept.');}
+    fillSettings();render();alert('Backup restored successfully.');
+  }catch(err){alert('Backup was not restored. Existing data was kept. '+(err.message||''));}
+  finally{e.target.value='';}
+};
+$('reset').onclick=()=>{
+  if(!confirm('This will permanently clear all trades and settings in this browser. Download a backup first if you may need this data. Continue?'))return;
+  const previous=state;state=defaults();if(save()){fillSettings();render();$('balanceAdjustInfo').textContent='All data has been reset.';}else{state=previous;render();}
+};
+state=loadState();fillSettings();render();if(storageWarning)alert(storageWarning);
+})();
+</script></body></html>
